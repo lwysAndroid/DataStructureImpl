@@ -1,0 +1,74 @@
+# DataStructureImpl (`FirstApp`)
+
+An Android & Kotlin learning repository containing custom data structure implementations, algorithm and coding-pattern exercises, and Jetpack Compose + Coroutines experiments.
+
+## Overview
+
+This single-module Gradle project (`:app`, package `com.example.firstapp`) serves three purposes:
+
+1. **Data Structures (`src/main/.../dataStructures/`):** From-scratch Kotlin implementations of linked lists, stacks, queues, hash tables, dynamic arrays, binary trees/traversals, pointer-based min-heaps, and array-backed min-heaps.
+2. **Algorithms & Coding Patterns (`src/main` & `src/test`):** Practice solutions for sorting, searching, recursion, dynamic programming, graph traversals (BFS, DFS, Dijkstra), two pointers, hash maps/sets, linked lists, trees, and interview problems.
+3. **Jetpack Compose & Coroutines Sandbox (`src/main/java/com/example/firstapp/`):** Small UI and concurrency examples using Compose Material 3, `SavedStateHandle`/`@Parcelize`, `Animatable`, `LaunchedEffect`/`DisposableEffect`, and Kotlin Coroutines/Flows.
+
+## Requirements & Toolchain
+
+- **JDK:** 21 (verified with OpenJDK / JBR 21.0.11; `compileOptions` targets Java 11)
+- **Gradle Wrapper:** `9.8.1`
+- **Android Gradle Plugin (AGP):** `9.4.1`
+- **Kotlin:** `2.4.21` (with Kotlin Compose & `kotlin-parcelize` plugins)
+- **Android SDK:** `minSdk = 32`, `targetSdk = 37`, `compileSdk = 37`
+- **Local setup:** Ensure `local.properties` in the project root defines `sdk.dir=/path/to/Android/sdk` (typically generated automatically by Android Studio).
+
+## Project Layout
+
+```text
+app/src/
+├── main/
+│   ├── AndroidManifest.xml
+│   ├── java/com/example/firstapp/
+│   │   ├── MainActivity.kt, MainView.kt, ...   # Compose & Coroutines sandbox
+│   │   ├── ui/theme/                           # Material 3 theme
+│   │   ├── dataStructures/                     # Custom data structures + fun main() drivers
+│   │   ├── algoexpert/                         # Algorithm practice + Main.kt driver
+│   │   ├── codingInterview/                    # TwoPointersArray.kt
+│   │   ├── problems/                           # String/array problems + Problems.kt driver
+│   │   └── upskills/                           # Kotlin nullability examples
+│   └── res/                                    # Android resources
+├── test/java/com/example/firstapp/
+│   ├── dataStructures/                         # JUnit 4 tests for MinHeap & MinHeapAsArray
+│   ├── algorithms/                             # Sorting, search, recursion, DP, BFS/DFS/Dijkstra
+│   └── codingpatterns/                         # DP, graphs, hashmaps/sets, linked lists, trees, two pointers
+└── androidTest/java/com/example/firstapp/
+    └── ExampleInstrumentedTest.kt              # Default Android instrumentation test
+```
+
+## Build, Run, Test & Lint
+
+Run commands from the repository root using the Gradle wrapper:
+
+- **Build debug APK:**
+  ```sh
+  ./gradlew assembleDebug
+  ```
+- **Run local JVM unit tests (27 suites, 38 tests):**
+  ```sh
+  ./gradlew testDebugUnitTest
+  ```
+  To force re-execution of all unit tests:
+  ```sh
+  ./gradlew testDebugUnitTest --rerun-tasks
+  ```
+  *(Note: Unlike `ExampleUnitTest`, `MinHeapTest`, and `MinHeapAsArrayTest`, the `@Test` methods in `algorithms/` and `codingpatterns/` print output via `println` without JUnit `assert*` calls.)*
+- **Compile instrumented tests:**
+  ```sh
+  ./gradlew compileDebugAndroidTestKotlin
+  ```
+  *(To execute instrumented tests on a connected device/emulator, run `./gradlew connectedDebugAndroidTest`.)*
+- **Run Android Lint:**
+  ```sh
+  ./gradlew lintDebug
+  ```
+  Reports are generated under `app/build/reports/lint-results-debug.*`.
+- **Run the Android app or standalone `main()` files:**
+  - Install and launch the `:app` configuration on an Android device/emulator from Android Studio.
+  - Files with standalone `fun main()` entry points under `app/src/main/java/...` (e.g., `algoexpert/Main.kt`, `problems/Problems.kt`, `dataStructures/*/Test*.kt`) can be executed directly from Android Studio / IntelliJ IDEA.
