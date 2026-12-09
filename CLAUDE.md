@@ -45,3 +45,4 @@ Android/Kotlin repository (`FirstApp`, single `:app` module `com.example.firstap
 
 ## Skills
 - `compose-screen` (`.claude/skills/compose-screen/SKILL.md`): exists in `.claude/skills/`, though its template assumes Hilt, `feature/<name>/` modules, and `collectAsStateWithLifecycle()`, which are not configured in this single-module project—adapt to the `:app` setup rather than adding Hilt/feature modules unless requested.
+- `commit` (`.claude/skills/commit/SKILL.md`): review, stage, and commit git changes following this repository's conventions (protected-file checks, `./gradlew testDebugUnitTest` when code or build config changes, and imperative subjects matching `git log`); invoked via `/commit` or short prompts like `"commit"`.

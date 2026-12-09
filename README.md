@@ -83,13 +83,14 @@ Repository-level instructions, hooks, permissions, and skills for Claude Code li
   - `protect-files.sh` (`PreToolUse` on `Edit|Write`): blocks edits to `local.properties`, `google-services.json`, `*.jks`, `*.keystore`, `build/`, and `.idea/`.
   - `ktlint-format.sh` (`PostToolUse` on `Edit|Write`): runs `ktlint -F` on edited `.kt`/`.kts` files when `ktlint` is installed on `PATH`.
 - **`.claude/skills/compose-screen/SKILL.md`**: Compose screen pattern reference (written as a generic MVVM/Hilt/`feature/<name>/` template; adapt to this single-module `:app` setup unless Hilt or feature modules are added).
+- **`.claude/skills/commit/SKILL.md`**: Git commit workflow (`/commit` or `"commit"`) that checks for protected/generated files, runs `./gradlew testDebugUnitTest` when code or build config changes, and writes imperative commit messages matching `git log`.
 
 ## Antigravity Configuration
 
 Repository-level rules, skills discovery, and lifecycle hooks for Antigravity live in `AGENTS.md`, `GEMINI.md`, and `.agents/`:
 
 - **`AGENTS.md`**: Includes `CLAUDE.md` (`@[CLAUDE.md](./CLAUDE.md)`) so Antigravity shares the same project overview, commands, conventions, and rules alongside `GEMINI.md`.
-- **`.agents/skills.json`**: Registers `.claude/skills` so shared skills (such as `compose-screen`) are discovered automatically.
+- **`.agents/skills.json`**: Registers `.claude/skills` so shared skills (such as `compose-screen` and `commit`) are discovered automatically.
 - **`.agents/hooks.json`**: Configures `PreToolUse` and `PostToolUse` lifecycle hooks for Antigravity CLI (`agy`) file tools (`read_file`, `edit_file`, `write_file`).
 - **`.agents/hooks/`** *(requires `jq`)*:
   - `protect-files.sh` (`PreToolUse` on `read_file|edit_file|write_file`): denies reads/writes to `local.properties`, `google-services.json`, `*.jks`, and `*.keystore`, and blocks edits/writes to `.gradle/`, `build/`, `.kotlin/`, and `.idea/`.
