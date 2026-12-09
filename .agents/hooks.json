@@ -1,0 +1,28 @@
+{
+  "protect-files": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/protect-files.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "ktlint-format": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/ktlint-format.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
