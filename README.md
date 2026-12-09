@@ -72,3 +72,14 @@ Run commands from the repository root using the Gradle wrapper:
 - **Run the Android app or standalone `main()` files:**
   - Install and launch the `:app` configuration on an Android device/emulator from Android Studio.
   - Files with standalone `fun main()` entry points under `app/src/main/java/...` (e.g., `algoexpert/Main.kt`, `problems/Problems.kt`, `dataStructures/*/Test*.kt`) can be executed directly from Android Studio / IntelliJ IDEA.
+
+## Claude Code Configuration
+
+Repository-level instructions, hooks, permissions, and skills for Claude Code live in `CLAUDE.md` and `.claude/`:
+
+- **`CLAUDE.md`**: Project overview, SDK/toolchain facts, build/test commands, module layout, conventions, and protected-file rules.
+- **`.claude/settings.json`**: Pre-approved Gradle/Git commands (`assembleDebug`, `testDebugUnitTest`, `lintDebug`, `git status`, `git diff`), read restrictions on sensitive files (`local.properties`, `google-services.json`, `*.jks`, `*.keystore`), and `PreToolUse` / `PostToolUse` hook wiring.
+- **`.claude/hooks/`** *(requires `jq`)*:
+  - `protect-files.sh` (`PreToolUse` on `Edit|Write`): blocks edits to `local.properties`, `google-services.json`, `*.jks`, `*.keystore`, `build/`, and `.idea/`.
+  - `ktlint-format.sh` (`PostToolUse` on `Edit|Write`): runs `ktlint -F` on edited `.kt`/`.kts` files when `ktlint` is installed on `PATH`.
+- **`.claude/skills/compose-screen/SKILL.md`**: Compose screen pattern reference (written as a generic MVVM/Hilt/`feature/<name>/` template; adapt to this single-module `:app` setup unless Hilt or feature modules are added).
