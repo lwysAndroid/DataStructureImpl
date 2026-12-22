@@ -84,6 +84,7 @@ Repository-level instructions, hooks, permissions, and skills for Claude Code li
   - `ktlint-format.sh` (`PostToolUse` on `Edit|Write`): runs `ktlint -F` on edited `.kt`/`.kts` files when `ktlint` is installed on `PATH`.
 - **`.claude/skills/compose-screen/SKILL.md`**: Compose screen pattern reference (written as a generic MVVM/Hilt/`feature/<name>/` template; adapt to this single-module `:app` setup unless Hilt or feature modules are added).
 - **`.claude/skills/commit/SKILL.md`**: Git commit workflow (`/commit` or `"commit"`) that checks for protected/generated files, runs `./gradlew testDebugUnitTest` when code or build config changes, and writes imperative commit messages matching `git log`.
+- **`.claude/agents/compose-reviewer.md`**: Read-only subagent (`Read`, `Grep`, `Glob`, `Bash`) that reviews Jetpack Compose screens, ViewModels, and `UiState` classes against `compose-screen` and `CLAUDE.md` (checks Route/Screen split, `collectAsStateWithLifecycle()`, state coverage, theme/string resources, ViewModel hygiene, navigation callbacks, `@Preview`, and tests; run proactively after finishing a screen or on request). Note that, like `compose-screen`, its checklist assumes Hilt, `collectAsStateWithLifecycle()`, and injected dispatchers, which are not configured in this `:app` module.
 
 ## Antigravity Configuration
 
@@ -95,3 +96,4 @@ Repository-level rules, skills discovery, and lifecycle hooks for Antigravity li
 - **`.agents/hooks/`** *(requires `jq`)*:
   - `protect-files.sh` (`PreToolUse` on `read_file|edit_file|write_file`): denies reads/writes to `local.properties`, `google-services.json`, `*.jks`, and `*.keystore`, and blocks edits/writes to `.gradle/`, `build/`, `.kotlin/`, and `.idea/`.
   - `ktlint-format.sh` (`PostToolUse` on `edit_file|write_file`): runs `ktlint -F` on edited `.kt`/`.kts` files when `ktlint` is installed on `PATH`.
+- **`.claude/agents/compose-reviewer.md`**: Listed via `AGENTS.md` (which includes `CLAUDE.md`'s `## Subagents` section), but not auto-registered under `.agents/` (`.agents/skills.json` only registers `.claude/skills`). Its definition uses Claude Code tool names (`Read`, `Grep`, `Glob`, `Bash`).
